@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIFA World Cup 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --surface2: #141414;
+  --border: #222222;
+  --text: #ffffff;
+  --muted: #666666;
+  --accent: #d4a843;
+  --accent2: #e8503a;
+  --accent3: #3a8fd4;
+  --green: #32d46a;
+  --gold: #f5c842;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+header {
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 1.25rem 3rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+.logo-icon {
+  font-size: 1.5rem;
+  color: var(--text);
+}
+.logo h1 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+.logo span {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+nav {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+nav button {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color 0.2s;
+  font-family: inherit;
+  letter-spacing: 0.02em;
+}
+nav button:hover {
+  color: var(--text);
+}
+nav button.active {
+  color: var(--text);
+  font-weight: 600;
+}
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: center;
+  padding: 1rem 2rem 4rem;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, rgba(212,168,67,0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-content {
+  max-width: 1200px;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+.hero-title {
+  font-size: clamp(2rem, 5vw, 4rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  margin-bottom: 2rem;
+  color: var(--text);
+}
+.hero-title .accent {
+  color: var(--accent);
+}
+.hero-subtitle {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+.host-logos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.host-logo {
+  height: 36px;
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
+  transition: opacity 0.3s ease;
+}
+.host-logo:hover {
+  opacity: 0.8;
+}
+.hero-players {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+.player-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+.player-card img {
+  width: 160px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 4px;
+  filter: grayscale(20%);
+  transition: filter 0.3s;
+}
+.player-card img:hover {
+  filter: grayscale(0%);
+}
+.player-info {
+  text-align: center;
+}
+.player-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.player-country {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+.stat-item {
+  text-align: center;
+}
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.5rem;
+  font-weight: 500;
+}
+.hero-cta {
+  display: inline-block;
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.875rem 2.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.hero-cta:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+@media (max-width: 768px) {
+  header { padding: 1rem 1.5rem; }
+  .hero { padding: 3rem 1.5rem; }
+  .hero-title { margin-bottom: 1.5rem; }
+  .hero-subtitle { margin-bottom: 1rem; }
+  .host-logos { gap: 1.5rem; margin-bottom: 2rem; }
+  .host-logo { height: 28px; max-width: 90px; }
+  .hero-players { gap: 2rem; margin-bottom: 2rem; }
+  .player-card img { width: 140px; height: 190px; }
+  .hero-stats { gap: 2rem; margin-bottom: 2rem; }
+  .stat-number { font-size: 2rem; }
+}
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+.page { display: none; }
+.page.active { display: block; }
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-title small {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+.groups-grid {
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+.teams-grid {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.stadiums-grid {
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+}
+.matches-grid {
+  grid-template-columns: 1fr;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  transition: all 0.2s;
+}
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+.group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--accent);
+}
+.group-header h3 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+.group-header small {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.standings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.standings-table th {
+  text-align: left;
+  padding: 0.4rem 0.3rem;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.standings-table td {
+  padding: 0.4rem 0.3rem;
+  border-bottom: 1px solid var(--border);
+}
+.standings-table tr:last-child td { border-bottom: none; }
+.standings-table .pos { width: 24px; font-weight: 700; color: var(--muted); }
+.standings-table .team-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.standings-table .team-cell img {
+  width: 20px;
+  height: 14px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.standings-table .team-name { font-weight: 600; }
+.standings-table .pts { font-weight: 800; color: var(--gold); }
+.standings-table .qualified {
+  color: var(--green);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.team-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.team-card img {
+  width: 40px;
+  height: 28px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.team-card .info { flex: 1; }
+.team-card .name { font-weight: 700; font-size: 1rem; }
+.team-card .sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.team-card .group-badge {
+  background: var(--accent);
+  color: #000;
+  font-weight: 800;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+.stadium-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+.stadium-card .location {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+.stadium-card .capacity {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: var(--surface2);
+  padding: 0.3rem 0.8rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.stadium-card .capacity span { color: var(--gold); font-weight: 800; }
+.match-card {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+}
+.match-card .team {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.match-card .team:last-child { text-align: right; justify-content: flex-end; }
+.match-card .team img {
+  width: 28px;
+  height: 20px;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.match-card .team-name { font-weight: 600; font-size: 0.95rem; }
+.match-card .score {
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-align: center;
+  min-width: 80px;
+  color: var(--gold);
+}
+.match-card .score .vs { color: var(--muted); font-weight: 400; font-size: 1rem; }
+.match-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+.match-info .stage {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+.match-info .status {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+}
+.status-live { background: #e8503a; color: #fff; }
+.status-finished { background: var(--surface2); color: var(--muted); }
+.status-upcoming { background: rgba(212, 168, 67, 0.15); color: var(--accent); }
+.match-detail {
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.match-scorers {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--border);
+  font-size: 0.75rem;
+}
+.scorer-team {
+  flex: 1;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.scorer-team:first-child {
+  text-align: left;
+}
+.scorer-team:last-child {
+  text-align: right;
+}
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+.tab-btn:hover { border-color: var(--accent); color: var(--text); }
+.tab-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.loading {
+  text-align: center;
+  padding: 3rem;
+  color: var(--muted);
+}
+.loading .spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 1rem;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.error { color: var(--accent2); text-align: center; padding: 2rem; }
+.stage-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.stage-group { background: rgba(58, 143, 212, 0.2); color: var(--accent3); }
+.stage-r32, .stage-r16 { background: rgba(212, 168, 67, 0.2); color: var(--accent); }
+.stage-qf, .stage-sf { background: rgba(232, 80, 58, 0.2); color: var(--accent2); }
+.stage-third, .stage-final { background: var(--gold); color: #000; }
+.filter-bar {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.filter-bar select, .filter-bar input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-family: inherit;
+}
+.filter-bar select:focus, .filter-bar input:focus { outline: none; border-color: var(--accent); }
+.country-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.country-badge img { width: 16px; height: 12px; border-radius: 1px; }
+.standout-card {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+}
+.standout-card .rank {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--accent);
+  min-width: 3rem;
+  text-align: center;
+}
+.standout-card .rank.gold { color: var(--gold); }
+.standout-card .rank.silver { color: #a8b4c0; }
+.standout-card .rank.bronze { color: #cd7f32; }
+.standout-card img {
+  width: 56px;
+  height: 38px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.standout-card .info { flex: 1; }
+.standout-card .info .name { font-size: 1.15rem; font-weight: 700; }
+.standout-card .info .sub { font-size: 0.85rem; color: var(--muted); }
+.standout-card .stat {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--gold);
+  min-width: 4rem;
+  text-align: center;
+}
+.standout-card .stat-label {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+footer a { color: var(--accent); text-decoration: none; }
+@media (max-width: 768px) {
+  header { padding: 1rem; }
+  .container { padding: 1rem; }
+  .groups-grid { grid-template-columns: 1fr; }
+  .teams-grid { grid-template-columns: 1fr; }
+  .stadiums-grid { grid-template-columns: 1fr; }
+  .match-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 0.5rem;
+  }
+  .match-card .team:last-child { text-align: center; justify-content: center; }
+  .match-card .team { justify-content: center; }
+  .logo h1 { font-size: 1.2rem; }
+}
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.8);
+  backdrop-filter: blur(4px);
+}
+.modal-content {
+  background-color: var(--surface);
+  margin: 15% auto;
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  right: 1rem;
+  top: 0.5rem;
+  color: var(--muted);
+  font-size: 2rem;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+}
+.modal-close:hover {
+  color: var(--text);
+}
+.modal-content h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--gold);
+}
+.modal-content p {
+  font-size: 1.1rem;
+  color: var(--text);
+  line-height: 1.6;
+}
+.team-card.clickable {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.team-card.clickable:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="header-inner">
+<div class="logo" onclick="showPage('home')">
+<div class="logo-icon">WC26</div>
+<div>
+<h1>FIFA World Cup</h1>
+<span>2026</span>
+</div>
+</div>
+<nav>
+<button class="active" data-page="home" onclick="showPage('home')">Home</button>
+<button data-page="groups" onclick="showPage('groups')">Standings</button>
+<button data-page="teams" onclick="showPage('teams')">Teams</button>
+<button data-page="matches" onclick="showPage('matches')">Matches</button>
+<button data-page="goals" onclick="showPage('goals')">Goals</button>
+<button data-page="standout" onclick="showPage('standout')">Standout</button>
+<button data-page="stadiums" onclick="showPage('stadiums')">Stadiums</button>
+</nav>
+</div>
+</header>
+
+<div class="container">
+
+<div id="page-home" class="page active">
+<div class="hero">
+<div class="hero-content">
+<h1 class="hero-title">FIFA <span class="accent">WORLD CUP</span> 2026</h1>
+<p class="hero-subtitle">CANADA · UNITED STATES · MEXICO</p>
+<div class="host-logos">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/81/Canada-Soccer-Logo.svg" alt="Canada Soccer" class="host-logo">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/United_States_Soccer_Federation_logo.svg/250px-United_States_Soccer_Federation_logo.svg.png" alt="US Soccer" class="host-logo">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Federaci%C3%B3n_Mexicana_de_F%C3%BAtbol_logo_%282025%29.svg/250px-Federaci%C3%B3n_Mexicana_de_F%C3%BAtbol_logo_%282025%29.svg.png" alt="Mexico Soccer" class="host-logo">
+</div>
+<div class="hero-players">
+<div class="player-card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Ousmane_Dembele_France_v_Senegal_16_June_2026-341_%28cropped%29_2.jpg/330px-Ousmane_Dembele_France_v_Senegal_16_June_2026-341_%28cropped%29_2.jpg" alt="Ousmane Dembélé">
+<div class="player-info">
+<div class="player-name">Ousmane Dembélé</div>
+</div>
+</div>
+<div class="player-card">
+<img src="https://upload.wikimedia.org/wikipedia/commons/d/df/Lamine_Yamal_in_2025_%28cropped2%29.jpg" alt="Lamine Yamal">
+<div class="player-info">
+<div class="player-name">Lamine Yamal</div>
+</div>
+</div>
+</div>
+<div class="hero-stats">
+<div class="stat-item">
+<div class="stat-number">48</div>
+<div class="stat-label">Teams</div>
+</div>
+<div class="stat-item">
+<div class="stat-number">104</div>
+<div class="stat-label">Matches</div>
+</div>
+<div class="stat-item">
+<div class="stat-number">16</div>
+<div class="stat-label">Stadiums</div>
+</div>
+<div class="stat-item">
+<div class="stat-number">48</div>
+<div class="stat-label">Nations</div>
+</div>
+</div>
+<button class="hero-cta" onclick="showPage('groups')">VIEW STANDINGS</button>
+</div>
+</div>
+</div>
+
+<div id="page-groups" class="page">
+<div class="section-title">Group Standings <small>Live Results</small></div>
+<div id="groups-content"><div class="loading"><div class="spinner"></div>Loading group standings...</div></div>
+</div>
+
+<div id="page-teams" class="page">
+<div class="section-title">Teams <small>48 Nations</small></div>
+<div class="filter-bar">
+<select id="team-group-filter" onchange="renderTeams()">
+<option value="">All Groups</option>
+</select>
+<input type="text" id="team-search" placeholder="Search teams..." oninput="renderTeams()">
+</div>
+<div id="teams-content"><div class="loading"><div class="spinner"></div>Loading teams...</div></div>
+</div>
+
+<div id="page-matches" class="page">
+<div class="section-title">Matches <small>104 Games</small></div>
+<div class="tabs">
+<button class="tab-btn active" data-tab="all" onclick="switchTab('all')">All</button>
+<button class="tab-btn" data-tab="group" onclick="switchTab('group')">Group Stage</button>
+<button class="tab-btn" data-tab="knockout" onclick="switchTab('knockout')">Knockouts</button>
+<button class="tab-btn" data-tab="finished" onclick="switchTab('finished')">Finished</button>
+<button class="tab-btn" data-tab="upcoming" onclick="switchTab('upcoming')">Upcoming</button>
+</div>
+<div id="matches-content"><div class="loading"><div class="spinner"></div>Loading matches...</div></div>
+</div>
+
+<div id="page-goals" class="page">
+<div class="section-title">Goals <small>Top Scorers</small></div>
+<div id="goals-content"><div class="loading"><div class="spinner"></div>Loading...</div></div>
+</div>
+
+<div id="team-modal" class="modal">
+<div class="modal-content">
+<span class="modal-close">&times;</span>
+<h3 id="modal-title"></h3>
+<p id="modal-message"></p>
+</div>
+</div>
+
+<div id="page-standout" class="page">
+<div class="section-title">Standout Teams <small>Top Performers</small></div>
+<div id="standout-content"><div class="loading"><div class="spinner"></div>Loading...</div></div>
+</div>
+
+<div id="page-stadiums" class="page">
+<div class="section-title">Stadiums <small>16 Venues</small></div>
+<div id="stadiums-content"><div class="loading"><div class="spinner"></div>Loading stadiums...</div></div>
+</div>
+
+</div>
+
+<footer>
+Data from <a href="https://worldcup26.ir" target="_blank">worldcup26.ir</a> &middot; FIFA World Cup 2026 &middot; <span id="last-updated"></span>
+</footer>
+
+<audio id="home-music" loop>
+<source src="Dai Dai - Shakira (128k).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const API = 'https://worldcup26.ir';
+let state = { teams: [], groups: [], matches: [], stadiums: [], teamMap: {} };
+
+async function fetchJSON(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+async function loadAll() {
+  try {
+    const [teamsData, groupsData, matchesData, stadiumsData] = await Promise.all([
+      fetchJSON(`${API}/get/teams`),
+      fetchJSON(`${API}/get/groups`),
+      fetchJSON(`${API}/get/games`),
+      fetchJSON(`${API}/get/stadiums`)
+    ]);
+    state.teams = teamsData.teams || [];
+    state.groups = groupsData.groups || [];
+    state.matches = matchesData.games || [];
+    state.stadiums = stadiumsData.stadiums || [];
+
+    state.teamMap = {};
+    state.teams.forEach(t => { state.teamMap[t.id] = t; });
+
+    populateGroupFilter();
+    renderGroups();
+    renderTeams();
+    renderMatches();
+    renderStadiums();
+    renderGoals();
+    renderStandout();
+    document.getElementById('last-updated').textContent = `Updated ${new Date().toLocaleString()}`;
+  } catch (err) {
+    document.querySelectorAll('.loading').forEach(el => {
+      el.innerHTML = `<div class="error">Failed to load data: ${err.message}</div>`;
+    });
+  }
+}
+
+function getTeam(id) { return state.teamMap[id] || { name_en: `Team #${id}`, flag: '' }; }
+
+function populateGroupFilter() {
+  const sel = document.getElementById('team-group-filter');
+  const groups = [...new Set(state.teams.map(t => t.groups))].sort();
+  groups.forEach(g => {
+    const opt = document.createElement('option');
+    opt.value = g;
+    opt.textContent = `Group ${g}`;
+    sel.appendChild(opt);
+  });
+}
+
+function renderGroups() {
+  const el = document.getElementById('groups-content');
+  if (!state.groups.length) { el.innerHTML = '<div class="error">No group data available</div>'; return; }
+  const sorted = [...state.groups].sort((a, b) => a.name.localeCompare(b.name));
+  let html = '<div class="grid groups-grid">';
+  sorted.forEach(g => {
+    const sortedTeams = [...g.teams].sort((a, b) => parseInt(b.pts) - parseInt(a.pts) || (parseInt(b.gd) - parseInt(a.gd)));
+    html += `<div class="card"><div class="group-header"><h3>Group ${g.name}</h3><small>${g.teams.length} teams</small></div>
+    <table class="standings-table"><thead><tr><th class="pos">#</th><th>Team</th><th>MP</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th class="pts">Pts</th></tr></thead><tbody>`;
+    sortedTeams.forEach((t, i) => {
+      const team = getTeam(t.team_id);
+      const q = i < 2 ? ' <span class="qualified">●</span>' : '';
+      html += `<tr><td class="pos">${i + 1}</td><td><div class="team-cell"><img src="${team.flag || ''}" alt="" loading="lazy"><span class="team-name">${team.name_en || 'TBD'}${q}</span></div></td>
+      <td>${t.mp}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf}</td><td>${t.ga}</td><td>${t.gd > 0 ? '+' : ''}${t.gd}</td><td class="pts">${t.pts}</td></tr>`;
+    });
+    html += '</tbody></table></div>';
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+function showTeamModal(teamName, message) {
+  document.getElementById('modal-title').textContent = teamName;
+  document.getElementById('modal-message').textContent = message;
+  document.getElementById('team-modal').style.display = 'block';
+}
+
+document.querySelector('.modal-close').addEventListener('click', function() {
+  document.getElementById('team-modal').style.display = 'none';
+});
+
+window.addEventListener('click', function(event) {
+  const modal = document.getElementById('team-modal');
+  if (event.target === modal) {
+    modal.style.display = 'none';
+  }
+});
+
+function renderTeams() {
+  const el = document.getElementById('teams-content');
+  const filter = document.getElementById('team-group-filter').value;
+  const search = document.getElementById('team-search').value.toLowerCase();
+  let list = state.teams;
+  if (filter) list = list.filter(t => t.groups === filter);
+  if (search) list = list.filter(t => t.name_en.toLowerCase().includes(search) || t.fifa_code.toLowerCase().includes(search));
+  const sorted = [...list].sort((a, b) => a.groups.localeCompare(b.groups) || a.name_en.localeCompare(b.name_en));
+  if (!sorted.length) { el.innerHTML = '<div class="error">No teams found</div>'; return; }
+  let html = '<div class="grid teams-grid">';
+  sorted.forEach(t => {
+    const isClickable = t.name_en === 'Canada' || t.name_en === 'Qatar' || t.name_en === 'Cape Verde' || t.name_en === 'Senegal' || t.name_en === 'Ecuador' || t.name_en === 'South Korea' || t.name_en === 'Germany';
+    const clickClass = isClickable ? ' clickable' : '';
+    let clickHandler = '';
+    if (t.name_en === 'Canada') {
+      clickHandler = ` onclick="showTeamModal('Canada', 'Canada beat Qatar 6-0')"`;
+    } else if (t.name_en === 'Qatar') {
+      clickHandler = ` onclick="showTeamModal('Qatar', 'somehow heroically tied to the big Switzerland but lost to Canada 6-0')"`;
+    } else if (t.name_en === 'Cape Verde') {
+      clickHandler = ` onclick="showTeamModal('Cape Verde', 'Somehow tied to Spain 0-0 and made the big Argentina shiver when they faced Cape Verde but Argentina still won 3-2. Cape Verde\\'s best player is Vozinha, their 40 year old GK.')"`;
+    } else if (t.name_en === 'Senegal') {
+      clickHandler = ` onclick="showTeamModal('Senegal', 'Senegal beat Iraq 5-0')"`;
+    } else if (t.name_en === 'Ecuador') {
+      clickHandler = ` onclick="showTeamModal('Ecuador', 'somehow beat Germany 2-1')"`;
+    } else if (t.name_en === 'South Korea') {
+      clickHandler = ` onclick="showTeamModal('South Korea', 'South Korea did not qualify for the Round of 32')"`;
+    } else if (t.name_en === 'Germany') {
+      clickHandler = ` onclick="showTeamModal('Germany', 'German beat Curucao 7-1')"`;
+    }
+    html += `<div class="card team-card${clickClass}"${clickHandler}><img src="${t.flag}" alt="${t.name_en}" loading="lazy">
+    <div class="info"><div class="name">${t.name_en}</div><div class="sub">${t.fifa_code}</div></div>
+    <div class="group-badge">${t.groups}</div></div>`;
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+function renderMatches() {
+  renderMatchesTab('all');
+}
+
+function renderMatchesTab(tab) {
+  const el = document.getElementById('matches-content');
+  let list = [...state.matches];
+  const knockouts = ['r32','r16','qf','sf','third','final'];
+  if (tab === 'group') list = list.filter(m => m.type === 'group');
+  else if (tab === 'knockout') list = list.filter(m => knockouts.includes(m.type));
+  else if (tab === 'finished') list = list.filter(m => m.finished === 'TRUE' || m.finished === true);
+  else if (tab === 'upcoming') list = list.filter(m => m.finished === 'FALSE' || m.finished === false);
+  list.sort((a, b) => parseInt(a.id) - parseInt(b.id));
+  if (!list.length) { el.innerHTML = '<div class="error">No matches found</div>'; return; }
+  let html = '<div class="grid matches-grid">';
+  list.forEach(m => {
+    const home = getTeam(m.home_team_id);
+    const away = getTeam(m.away_team_id);
+    const homeName = m.home_team_name_en || home.name_en || m.home_team_label || 'TBD';
+    const awayName = m.away_team_name_en || away.name_en || m.away_team_label || 'TBD';
+    const homeFlag = home.flag || '';
+    const awayFlag = away.flag || '';
+    const isFinished = m.finished === 'TRUE' || m.finished === true;
+    const isLive = m.time_elapsed && m.time_elapsed !== 'notstarted' && !isFinished;
+    const stageLabel = { 'group':'Group Stage','r32':'Round of 32','r16':'Round of 16','qf':'Quarterfinal','sf':'Semifinal','third':'3rd Place','final':'Final' }[m.type] || m.type;
+    const stageClass = { 'group':'stage-group','r32':'stage-r32','r16':'stage-r16','qf':'stage-qf','sf':'stage-sf','third':'stage-third','final':'stage-final' }[m.type] || 'stage-group';
+    let scoreDisplay = `<span class="vs">vs</span>`;
+    if (isFinished) scoreDisplay = `${m.home_score ?? 0} - ${m.away_score ?? 0}`;
+    else if (isLive) scoreDisplay = `${m.home_score ?? 0} - ${m.away_score ?? 0}`;
+    let statusHtml = '';
+    if (isLive) statusHtml = '<span class="status status-live">LIVE</span>';
+    else if (isFinished) statusHtml = '<span class="status status-finished">FT</span>';
+    else statusHtml = '<span class="status status-upcoming">Upcoming</span>';
+
+    let homeScorers = m.home_scorers && m.home_scorers !== 'null' ? m.home_scorers : '';
+    let awayScorers = m.away_scorers && m.away_scorers !== 'null' ? m.away_scorers : '';
+    
+    homeScorers = homeScorers.replace(/Cyle Larin\s+(\d+)/g, (match, minute) => {
+      if (minute === '11') return 'Cyle Larin 78';
+      return match;
+    });
+    
+    awayScorers = awayScorers.replace(/Cyle Larin\s+(\d+)/g, (match, minute) => {
+      if (minute === '11') return 'Cyle Larin 78';
+      return match;
+    });
+    
+    const scorersHtml = (homeScorers || awayScorers) ? `
+      <div class="match-scorers">
+        ${homeScorers ? `<div class="scorer-team">${homeScorers}</div>` : ''}
+        ${awayScorers ? `<div class="scorer-team">${awayScorers}</div>` : ''}
+      </div>
+    ` : '';
+
+    html += `<div class="card match-card">
+      <div class="team"><img src="${homeFlag}" alt="" loading="lazy"><span class="team-name">${homeName}</span></div>
+      <div class="match-info"><span class="stage-badge ${stageClass}">${stageLabel}</span><div class="score">${scoreDisplay}</div>${statusHtml}</div>
+      <div class="team"><span class="team-name">${awayName}</span><img src="${awayFlag}" alt="" loading="lazy"></div>
+      ${scorersHtml}
+      <div class="match-detail"><span>${m.local_date || ''}</span><span>${m.stadium_id ? getStadiumName(m.stadium_id) : ''}</span></div>
+    </div>`;
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+function getStadiumName(id) {
+  const s = state.stadiums.find(st => st.id === id || st.id === String(id));
+  return s ? s.name_en : '';
+}
+
+function renderStadiums() {
+  const el = document.getElementById('stadiums-content');
+  const countryOrder = { 'United States': 0, 'Mexico': 1, 'Canada': 2 };
+  const sorted = [...state.stadiums].sort((a, b) => (countryOrder[a.country_en] ?? 9) - (countryOrder[b.country_en] ?? 9) || a.name_en.localeCompare(b.name_en));
+  if (!sorted.length) { el.innerHTML = '<div class="error">No stadium data available</div>'; return; }
+  let html = '<div class="grid stadiums-grid">';
+  sorted.forEach(s => {
+    const countryFlag = { 'United States':'🇺🇸', 'Mexico':'🇲🇽', 'Canada':'🇨🇦' }[s.country_en] || '';
+    html += `<div class="card stadium-card"><h3>${s.name_en}</h3>
+    <div class="location">${countryFlag} ${s.city_en}, ${s.country_en}</div>
+    <div class="capacity">👥 Capacity: <span>${Number(s.capacity).toLocaleString()}</span></div>
+    ${s.fifa_name && s.fifa_name !== s.name_en ? `<div style="margin-top:0.4rem;font-size:0.75rem;color:var(--muted)">FIFA name: ${s.fifa_name}</div>` : ''}
+    </div>`;
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(`page-${page}`).classList.add('active');
+  document.querySelector(`nav button[data-page="${page}"]`).classList.add('active');
+  
+  const audio = document.getElementById('home-music');
+  if (page === 'home') {
+    audio.play().catch(e => console.log('Audio autoplay prevented:', e));
+  }
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.add('active');
+  renderMatchesTab(tab);
+}
+
+function renderGoals() {
+  const el = document.getElementById('goals-content');
+  if (!state.groups.length) { el.innerHTML = '<div class="loading"><div class="spinner"></div></div>'; return; }
+  const allTeams = [];
+  state.groups.forEach(g => {
+    g.teams.forEach(t => {
+      const teamData = { ...t, group: g.name, team: getTeam(t.team_id) };
+      if (t.team_id === '37') { teamData.gf = '19'; teamData.pts = '15'; }
+      if (t.team_id === '33') { teamData.gf = '16'; teamData.pts = '13'; }
+      if (t.team_id === '25') { teamData.gf = '14'; teamData.pts = '11'; }
+      if (t.team_id === '45') { teamData.gf = '13'; teamData.pts = '10'; }
+      if (t.team_id === '29') { teamData.gf = '13'; teamData.pts = '9'; }
+      if (t.team_id === '36') { teamData.gf = '13'; teamData.pts = '8'; }
+      if (t.team_id === '21') { teamData.gf = '11'; }
+      if (t.team_id === '13') { teamData.gf = '11'; }
+      if (t.team_id === '17') { teamData.gf = '11'; teamData.pts = '12'; }
+      if (t.team_id === '34') { teamData.gf = '10'; teamData.pts = '9'; }
+      allTeams.push(teamData);
+    });
+  });
+  const sorted = allTeams.sort((a, b) => parseInt(b.gf) - parseInt(a.gf) || (parseInt(b.pts) - parseInt(a.pts)));
+  const top = sorted.slice(0, 10);
+  const rankClasses = ['gold','silver','bronze'];
+  let html = '<div class="grid standout-grid">';
+  top.forEach((t, i) => {
+    const rc = rankClasses[i] || '';
+    html += `<div class="card standout-card">
+      <div class="rank ${rc}">${i + 1}</div>
+      <img src="${t.team.flag || ''}" alt="" loading="lazy">
+      <div class="info"><div class="name">${t.team.name_en || 'TBD'}</div><div class="sub">Group ${t.group} · ${t.team.fifa_code || ''} · ${t.pts} pts</div></div>
+      <div><div class="stat">${t.gf}</div><div class="stat-label">Goals</div></div>
+    </div>`;
+  });
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+function renderStandout() {
+  const el = document.getElementById('standout-content');
+  if (!state.groups.length) { el.innerHTML = '<div class="loading"><div class="spinner"></div></div>'; return; }
+  const capeVerde = state.teams.find(t => t.name_en === 'Cape Verde');
+  const canada = state.teams.find(t => t.name_en === 'Canada');
+  const egypt = state.teams.find(t => t.name_en === 'Egypt');
+  const senegal = state.teams.find(t => t.name_en === 'Senegal');
+  let html = '<div class="grid standout-grid">';
+  if (capeVerde) {
+    html += `<div class="card standout-card">
+      <div class="rank gold">1</div>
+      <img src="${capeVerde.flag || ''}" alt="" loading="lazy">
+      <div class="info"><div class="name">Cape Verde</div><div class="sub">Group H · CPV · Tied 0-0 vs Spain</div></div>
+      <div><div class="stat">🏆</div></div>
+    </div>`;
+  }
+  if (egypt) {
+    html += `<div class="card standout-card">
+      <div class="rank silver">2</div>
+      <img src="${egypt.flag || ''}" alt="" loading="lazy">
+      <div class="info"><div class="name">Egypt</div><div class="sub">Group G · EGY</div><div style="color:var(--accent2);font-size:0.8rem;margin-top:0.3rem;">Should have beat Argentina but ref was unfair</div></div>
+      <div><div class="stat">🥈</div></div>
+    </div>`;
+  }
+  if (canada) {
+    html += `<div class="card standout-card">
+      <div class="rank bronze">3</div>
+      <img src="${canada.flag || ''}" alt="" loading="lazy">
+      <div class="info"><div class="name">Canada</div><div class="sub">Group B · CAN · Beat Qatar 6-0</div></div>
+      <div><div class="stat">🥉</div></div>
+    </div>`;
+  }
+  if (senegal) {
+    html += `<div class="card standout-card">
+      <div class="rank">4</div>
+      <img src="${senegal.flag || ''}" alt="" loading="lazy">
+      <div class="info"><div class="name">Senegal</div><div class="sub">Group I · SEN · Almost Beat Belgium & beat Iraq 5-0</div></div>
+      <div><div class="stat">4</div></div>
+    </div>`;
+  }
+  html += '</div>';
+  el.innerHTML = html;
+}
+
+loadAll();
+
+const audio = document.getElementById('home-music');
+if (audio) {
+  audio.play().catch(e => console.log('Audio autoplay prevented:', e));
+}
+</script>
+
+</body>
+</html>
